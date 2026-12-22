@@ -6,7 +6,6 @@ import re
 import decky
 
 SETTINGS = os.path.join(decky.DECKY_PLUGIN_SETTINGS_DIR, "settings.json")
-BLOCK = 4096
 DEFAULT_NAME = "SD-AntiLag_File"
 MARKER = b"SD-AntiLag\n"
 
@@ -71,10 +70,12 @@ def poke(folder, name):
         start = os.pread(fd, len(MARKER), 0)
         if start and start != MARKER and name != DEFAULT_NAME:
             raise RuntimeError(f"{name} already exists. Pick another file name.")
-        os.pwrite(fd, MARKER + os.urandom(BLOCK - len(MARKER)), 0)
+        if not start:
+            os.pwrite(fd, MARKER, 0)  # tag a new file as ours, once
+        os.pwrite(fd, os.urandom(1), len(MARKER))
         os.fsync(fd)
         os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)  # drop the RAM copy
-        os.pread(fd, BLOCK, 0)
+        os.pread(fd, 1, len(MARKER))
     finally:
         os.close(fd)
 
