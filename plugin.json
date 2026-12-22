@@ -1,11 +1,11 @@
 {
-  "name": "Example Plugin",
-  "author": "John Doe",
-  "flags": ["debug", "_root"],
+  "name": "SD-AntiLag",
+  "author": "AXHMR",
+  "flags": ["_root"],
   "api_version": 1,
   "publish": {
-    "tags": ["template", "root"],
-    "description": "Decky example plugin.",
-    "image": "https://opengraph.githubassets.com/1/SteamDeckHomebrew/PluginLoader"
+    "tags": ["utility"],
+    "description": "Keeps the SD card awake to reduce stutter in games.",
+    "image": "https://opengraph.githubassets.com/1/AXHMR/SD-AntiLag"
   }
 }
