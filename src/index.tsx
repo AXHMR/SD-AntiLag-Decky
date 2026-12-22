@@ -70,7 +70,13 @@ function Content() {
       </PanelSection>
       <PanelSection title="About">
         <PanelSectionRow>
-          <Field focusable={true} description="Games on an SD card can stutter when the card dozes off between reads. AntiLag keeps it awake by writing a tiny file to the card and reading it back at the interval you choose." />
+          <Field focusable={true} label="Why this exists" description="Some devices, such as the ROG Ally X, can stutter when running games from an SD card. The card reader (Realtek RTS525A) can have trouble waking from deep idle, stalling the card for 1–2 seconds." />
+        </PanelSectionRow>
+        <PanelSectionRow>
+          <Field focusable={true} label="What it does" description="AntiLag makes a tiny write to the card every few seconds, so the reader doesn’t drop into that idle state." />
+        </PanelSectionRow>
+        <PanelSectionRow>
+          <Field focusable={true} label="Card wear" description="At the default 3 seconds, running non-stop for a year is about 10.5 million writes. We estimate this uses well under 1% of the life of a typical card of 128 GB or larger. Shorter intervals add more wear." />
         </PanelSectionRow>
       </PanelSection>
     </>
